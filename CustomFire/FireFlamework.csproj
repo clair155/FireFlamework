@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9B352012-C7CB-4A2A-AFCA-8E4DAF10B7A9}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FireFlamework</RootNamespace>
+    <AssemblyName>FireFlamework</AssemblyName>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\..\..\..\..\Program Files %28x86%29\Steam\steamapps\common\RimWorld\Mods\FireFlamework\1.6\Assemblies\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>5</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Publicizer" Version="2.*">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <Publicize Include="Assembly-CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FF_FleckMaker.cs" />
+    <Compile Include="FF_Core.cs" />
+    <Compile Include="FF_DefOf.cs" />
+    <Compile Include="HarmonyPatches\FF_CompGlower_ShouldBeLitNow_Patch.cs" />
+    <Compile Include="HarmonyPatches\FF_JobGiver_ExtinguishSelf_TryGiveJob_Patch.cs" />
+    <Compile Include="WorkGiver_FightModFires.cs" />
+    <Compile Include="HarmonyPatches\FF_JobGiver_FightFiresNearPoint_TryGiveJob_Patch.cs" />
+    <Compile Include="HarmonyPatches\FF_JobGiver_FightFiresNearConnectedTree_TryGiveJob_Patch.cs" />
+    <Compile Include="JobDriver_BeatModFire.cs" />
+    <Compile Include="Graphic_FireFrameFlicker.cs" />
+    <Compile Include="HarmonyPatches\FF_JobDriver_Wait_CheckForAutoAttack_Patch.cs" />
+    <Compile Include="JobDriver_ExtinguishModSelf.cs" />
+    <Compile Include="FireFrame.cs" />
+    <Compile Include="FloatMenuOptionProvider_ExtinguishModFires.cs" />
+    <Compile Include="HarmonyPatches\FF_Verb_BeatFire_TryCastShot_Patch.cs" />
+    <Compile Include="JobDriver_ExtinguishModFiresNearby.cs" />
+    <Compile Include="HarmonyPatches\FF_Alert_EnabledWithActiveExpansions_Patch.cs" />
+    <Compile Include="FireDefExtension.cs" />
+    <Compile Include="HarmonyPatches\VF_ColonistBarColonistDrawer_DrawIcons_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_ColonistBarColonistDrawer_DrawIcons_Patch2.cs" />
+    <Compile Include="HarmonyPatches\VF_FireUtility_ChanceToAttachFireCumulative_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_FireUtility_ChanceToStartFireIn_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_FireUtility_ContainsStaticFire_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_FireUtility_IsBurning_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_FireUtility_TryAttachFire_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_FleeUtility_FleeLargeFireJob_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_FloatMenuOptionProvider_ExtinguishFires_GetSingleOption_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_Hediff_Shambler_TickInterval_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_PathGrid_CalculatedCostAt_Patch.cs" />
+    <Compile Include="HarmonyPatches\VF_ThinkNode_ConditionalBurning_Satisfied_Patch.cs" />
+    <Compile Include="UtilityForFires.cs" />
+    <Compile Include="Alert_AnyFireInHomeArea.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
