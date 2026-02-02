@@ -17,11 +17,11 @@ namespace FireFlamework.HarmonyPatches
             if (((Verb)__instance).currentTarget.Thing is FireFrame fire)
             {
                 DamageDef damageDef = fire.Ext?.extinguishDamageDef;
-                //if (damageDef == null)
-                //{
-                //    __result = false;
-                //    return false;
-                //}
+                if (damageDef == null)
+                {
+                    __result = false;
+                    return false;
+                }
                 Pawn casterPawn = __instance.CasterPawn;
                 if (casterPawn.stances.FullBodyBusy || fire.TicksSinceSpawn == 0)
                 {

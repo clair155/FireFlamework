@@ -194,7 +194,7 @@ namespace FireFlamework
         {
             return delegate (Thing t)
             {
-                if (((AttachableThing)t).parent is Pawn)
+                if (((FireFrame)t).parent is Pawn)
                 {
                     return false;
                 }
