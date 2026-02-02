@@ -11,7 +11,7 @@ namespace FireFlamework.HarmonyPatches
 {
     [HarmonyPatch(typeof(PathGrid))]
     [HarmonyPatch("CalculatedCostAt")]
-    public static class VF_PathGrid_CalculatedCostAt_Patch
+    public static class FF_PathGrid_CalculatedCostAt_Patch
     {
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
@@ -24,7 +24,7 @@ namespace FireFlamework.HarmonyPatches
                 {
                     yield return new CodeInstruction(OpCodes.Ldloc_3); //List<Thing> list
                     yield return new CodeInstruction(OpCodes.Ldloc_S, 12); //IntVec3 intVec
-                    yield return new CodeInstruction(OpCodes.Callvirt, AccessTools.Method(typeof(VF_PathGrid_CalculatedCostAt_Patch), "VF_CalculatedCostAt"));
+                    yield return new CodeInstruction(OpCodes.Callvirt, AccessTools.Method(typeof(FF_PathGrid_CalculatedCostAt_Patch), "VF_CalculatedCostAt"));
                     yield return new CodeInstruction(OpCodes.Ldloc_0); //num
                     yield return new CodeInstruction(OpCodes.Add); //add a value that my method returned to num here.
                     yield return new CodeInstruction(OpCodes.Stloc_0); //added num

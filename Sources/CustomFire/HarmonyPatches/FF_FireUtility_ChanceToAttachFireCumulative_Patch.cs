@@ -11,7 +11,7 @@ using System;
 namespace FireFlamework.HarmonyPatches
 {
     [HarmonyPatch(typeof(FireUtility), "ChanceToAttachFireCumulative")]
-    public static class VF_FireUtility_ChanceToAttachFireCumulative_Patch
+    public static class FF_FireUtility_ChanceToAttachFireCumulative_Patch
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)
         {
@@ -24,7 +24,7 @@ namespace FireFlamework.HarmonyPatches
                 yield return codes[i];
                 if (codes[i].opcode == OpCodes.Ldarg_0 && codes[i + 2].Calls(methodinfo))
                 {
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(VF_FireUtility_ChanceToAttachFireCumulative_Patch), "IfNotBurning"));
+                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(FF_FireUtility_ChanceToAttachFireCumulative_Patch), "IfNotBurning"));
                     yield return new CodeInstruction(OpCodes.Brfalse_S, label);
                     yield return new CodeInstruction(OpCodes.Ldc_R4, 0f);
                     yield return new CodeInstruction(OpCodes.Ret);

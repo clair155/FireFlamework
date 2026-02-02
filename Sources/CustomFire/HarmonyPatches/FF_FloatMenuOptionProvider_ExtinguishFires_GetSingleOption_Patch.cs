@@ -11,7 +11,7 @@ using FireFlamework;
 namespace FireFlamework.HarmonyPatches
 {
     [HarmonyPatch(typeof(FloatMenuOptionProvider_ExtinguishFires), "GetSingleOption")]
-    public static class VF_FloatMenuOptionProvider_ExtinguishFires_GetSingleOption_Patch
+    public static class FF_FloatMenuOptionProvider_ExtinguishFires_GetSingleOption_Patch
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {

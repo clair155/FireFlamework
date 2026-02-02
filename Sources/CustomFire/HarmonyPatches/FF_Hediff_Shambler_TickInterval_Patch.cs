@@ -11,7 +11,7 @@ using FireFlamework;
 namespace FireFlamework.HarmonyPatches
 {
     [HarmonyPatch(typeof(Hediff_Shambler), "TickInterval")]
-    public static class VF_Hediff_Shambler_TickInterval_Patch
+    public static class FF_Hediff_Shambler_TickInterval_Patch
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {

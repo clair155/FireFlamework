@@ -11,7 +11,7 @@ using FireFlamework;
 namespace FireFlamework.HarmonyPatches
 {
     [HarmonyPatch(typeof(FireUtility), "IsBurning", new Type[1] { typeof(Thing) })]
-    public static class VF_FireUtility_IsBurning_Patch
+    public static class FF_FireUtility_IsBurning_Patch
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)
         {

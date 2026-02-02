@@ -10,7 +10,7 @@ using Verse;
 namespace FireFlamework.HarmonyPatches
 {
     [HarmonyPatch(typeof(ColonistBarColonistDrawer), "DrawIcons")]
-    public static class VF_ColonistBarColonistDrawer_DrawIcons_Patch
+    public static class FF_ColonistBarColonistDrawer_DrawIcons_Patch
     {
 
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -24,7 +24,7 @@ namespace FireFlamework.HarmonyPatches
                 if (operand is MethodInfo info && info.ToString().Contains("Void Clear()"))
                 {
                     yield return new CodeInstruction(OpCodes.Ldarg_2);
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(VF_ColonistBarColonistDrawer_DrawIcons_Patch), "LoadIconIfBurning"));
+                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(FF_ColonistBarColonistDrawer_DrawIcons_Patch), "LoadIconIfBurning"));
                 }
             }
         }

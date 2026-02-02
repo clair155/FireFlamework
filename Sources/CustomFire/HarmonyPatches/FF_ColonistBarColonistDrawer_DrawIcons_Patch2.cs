@@ -11,7 +11,7 @@ using System;
 namespace FireFlamework.HarmonyPatches
 {
     [HarmonyPatch(typeof(ColonistBarColonistDrawer), "DrawIcons")]
-    public static class VF_ColonistBarColonistDrawer_DrawIcons_Patch2
+    public static class FF_ColonistBarColonistDrawer_DrawIcons_Patch2
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {

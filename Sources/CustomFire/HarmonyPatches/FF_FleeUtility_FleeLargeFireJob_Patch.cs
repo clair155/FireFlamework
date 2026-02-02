@@ -8,7 +8,7 @@ using Verse.AI;
 namespace FireFlamework.HarmonyPatches
 {
     [HarmonyPatch(typeof(FleeUtility), "FleeLargeFireJob")]
-    public static class VF_FleeUtility_FleeLargeFireJob_Patch
+    public static class FF_FleeUtility_FleeLargeFireJob_Patch
     {
         [HarmonyPrefix]
         public static bool FleeLargeModFireJob(Pawn pawn, int minFiresNearbyToFlee, int distToFireToFlee, int fleeDistance, ref Job __result)
