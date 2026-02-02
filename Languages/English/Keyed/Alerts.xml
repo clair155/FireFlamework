@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <AnyFireInHomeArea>fire(s)!</AnyFireInHomeArea>
+  <AnyFireInHomeAreaDesc>There are fire(s) in the home area:\n{0}.</AnyFireInHomeAreaDesc>
+
+</LanguageData>

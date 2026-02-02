@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Fires -->
+  <ReportExtinguishingAnyFire>extinguishing {0} fire.</ReportExtinguishingAnyFire>
+  <ReportExtinguishingAnyFireOn>extinguishing {0} fire on {TARGET_label}.</ReportExtinguishingAnyFireOn>
+  <AnyFireOn>{0} fire on {2_label}</AnyFireOn>
+  <AnyBurning>{0} burning</AnyBurning>
+  <AnyFireSizeLower>{0} fire size {1}</AnyFireSizeLower>
+  <ActivityIconAnyBurning>{0} burning</ActivityIconAnyBurning>
+
+</LanguageData>
