@@ -7,7 +7,6 @@ using FireFlamework;
 using RimWorld;
 using Verse;
 using System;
-using FireFlamework;
 
 namespace FireFlamework.HarmonyPatches
 {
