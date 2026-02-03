@@ -187,7 +187,7 @@ namespace FireFlamework
 
         public static bool CanBeExtinguished(this FireFrame targetFire)
         {
-            return targetFire.Ext?.extinguishDamageDef != null;
+            return targetFire.Ext.CanBePutOutNormally;
         }
 
         public static Predicate<Thing> ModFireValidator(Pawn pawn)

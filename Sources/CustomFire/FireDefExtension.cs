@@ -17,6 +17,8 @@ namespace FireFlamework
 
         public DamageDef extinguishDamageDef;
 
+        public bool CanBePutOutNormally = true;
+
         public string FireIconPath;
 
         public string FireAdjective;
