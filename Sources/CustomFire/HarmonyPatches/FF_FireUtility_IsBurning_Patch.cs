@@ -1,12 +1,11 @@
 ﻿using HarmonyLib;
 using RimWorld;
-using Verse;
 using System;
 using System.Collections.Generic;
-using System.Reflection.Emit;
 using System.Linq;
 using System.Reflection;
-using FireFlamework;
+using System.Reflection.Emit;
+using Verse;
 
 namespace FireFlamework.HarmonyPatches
 {

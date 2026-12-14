@@ -1,10 +1,7 @@
-﻿using FireFlamework;
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Reflection.Emit;
 using Verse;
 
@@ -43,7 +40,7 @@ namespace FireFlamework.HarmonyPatches
         {
             for (int i = 0; i < list.Count; i++)
             {
-                if (FF_Core.AllModFireThings.Contains(list[i].def) && list[i] is AttachableThing t && t.parent == null)
+                if (list[i] is FireFrame t && t.parent == null)
                 {
                     return true;
                 }

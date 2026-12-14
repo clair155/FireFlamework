@@ -1,12 +1,8 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Reflection.Emit;
-using HarmonyLib;
-using FireFlamework;
+﻿using HarmonyLib;
 using RimWorld;
-using Verse;
 using System;
+using System.Collections.Generic;
+using Verse;
 
 namespace FireFlamework.HarmonyPatches
 {

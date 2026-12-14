@@ -1,9 +1,6 @@
 ﻿using RimWorld;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Verse;
 using Verse.AI;
 
@@ -17,23 +14,9 @@ namespace FireFlamework
 
         private const float HandledDistance = 5f;
 
-        //public override ThingRequest PotentialWorkThingRequest
-        //{
-        //    get
-        //    {
-        //        List<Map> maps = Find.Maps;
-        //        for (int i = 0; i < maps.Count; i++)
-        //        {
-        //            List<Thing> list = maps[i].listerThings.AllThings.Where((Thing t) => t is FireFrame).ToList();
-        //            return ThingRequest.ForDef(list.FirstOrDefault().def);
-        //        }
-        //        return ThingRequest.ForGroup(ThingRequestGroup.Undefined);
-        //    }
-        //}
-
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
         {
-            return pawn.Map.listerThings.AllThings.Where((Thing t) => t is FireFrame f && f.CanBeExtinguished());
+            return pawn.Map.listerThings.GetThingsOfType<FireFrame>().Where((FireFrame t) => t.CanBeExtinguished());
         }
 
         public override PathEndMode PathEndMode => PathEndMode.Touch;

@@ -1,7 +1,4 @@
-﻿using FireFlamework;
-using HarmonyLib;
-using RimWorld;
-using System;
+﻿using HarmonyLib;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;

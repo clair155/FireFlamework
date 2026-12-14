@@ -1,7 +1,6 @@
-﻿using System.Collections.Generic;
-using FireFlamework;
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
+using System.Collections.Generic;
 using Verse;
 using Verse.AI;
 
@@ -27,7 +26,7 @@ namespace FireFlamework.HarmonyPatches
             }
 
             TraverseParms tp = TraverseParms.For(pawn);
-            Thing closestFire = null;
+            FireFrame closestFire = null;
             float closestDistSq = -1f;
             int firesCount = 0;
             RegionTraverser.BreadthFirstTraverse(pawn.Position, pawn.Map, (Region from, Region to) => to.Allows(tp, isDestination: false), delegate (Region x)
@@ -43,14 +42,13 @@ namespace FireFlamework.HarmonyPatches
                             if (closestFire == null || num < closestDistSq)
                             {
                                 closestDistSq = num;
-                                closestFire = list[i];
+                                closestFire = (FireFrame)list[i];
                             }
                             firesCount++;
                         }
                     }
-                    return closestDistSq <= (float)(distToFireToFlee * distToFireToFlee) && firesCount >= minFiresNearbyToFlee;
                 }
-                return false;
+                return closestDistSq <= (float)(distToFireToFlee * distToFireToFlee) && firesCount >= minFiresNearbyToFlee;
             }, FleeUtility.MinFiresNearbyRegionsToScan);
             if (closestDistSq <= (float)(distToFireToFlee * distToFireToFlee) && firesCount >= minFiresNearbyToFlee)
             {

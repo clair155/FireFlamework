@@ -1,11 +1,8 @@
 ﻿using RimWorld;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using Verse;
 using Verse.AI;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FireFlamework
 {
@@ -35,9 +32,9 @@ namespace FireFlamework
             List<AttachableThing> list = t.GetAttachments();
             foreach (AttachableThing attachableThing in list)
             {
-                if (attachableThing is FireFrame)
+                if (attachableThing is FireFrame fire)
                 {
-                    thing = (FireFrame)attachableThing;
+                    thing = fire;
                     return true;
                 }
             }

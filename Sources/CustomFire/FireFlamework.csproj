@@ -74,6 +74,8 @@
     <Compile Include="HarmonyPatches\FF_CompGlower_ShouldBeLitNow_Patch.cs" />
     <Compile Include="HarmonyPatches\FF_JobGiver_ExtinguishSelf_TryGiveJob_Patch.cs" />
     <Compile Include="HarmonyPatches\FF_DebugThingPlaceHelper_DebugSpawn_Patch.cs" />
+    <Compile Include="HarmonyPatches\Pawn_JobTracker_IsCurrentJobPlayerInterruptible_Patch.cs" />
+    <Compile Include="HarmonyPatches\ThingOwner_NotifyAdded_Patch.cs" />
     <Compile Include="WorkGiver_FightModFires.cs" />
     <Compile Include="HarmonyPatches\FF_JobGiver_FightFiresNearPoint_TryGiveJob_Patch.cs" />
     <Compile Include="HarmonyPatches\FF_JobGiver_FightFiresNearConnectedTree_TryGiveJob_Patch.cs" />

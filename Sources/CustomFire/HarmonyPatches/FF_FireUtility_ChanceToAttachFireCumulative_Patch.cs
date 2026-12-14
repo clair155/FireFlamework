@@ -1,12 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using HarmonyLib;
+using RimWorld;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
-using HarmonyLib;
-using FireFlamework;
-using RimWorld;
 using Verse;
-using System;
 
 namespace FireFlamework.HarmonyPatches
 {
@@ -20,7 +18,6 @@ namespace FireFlamework.HarmonyPatches
             Label label = il.DefineLabel();
             for (int i = 0; i < codes.Count; i++)
             {
-                
                 yield return codes[i];
                 if (codes[i].opcode == OpCodes.Ldarg_0 && codes[i + 2].Calls(methodinfo))
                 {
