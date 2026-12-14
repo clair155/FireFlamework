@@ -14,11 +14,12 @@
 			<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
 		</li>
 	</modDependencies>
+	<loadBefore>
+		<li>kentington.saveourship2</li>
+		<li>eclair155.onixeno</li>
+	</loadBefore>
 	<loadAfter>
 		<li>Ludeon.RimWorld</li>
-		<li>Ludeon.RimWorld.Royalty</li>
-		<li>Ludeon.RimWorld.Ideology</li>
-		<li>Ludeon.RimWorld.Biotech</li>
-		<li>brrainz.harmony</li>
+		<li>vanillaexpanded.gravship</li>
 	</loadAfter>
 </ModMetaData>
