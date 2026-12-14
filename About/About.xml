@@ -4,6 +4,7 @@
 	<author>Eclair155</author>
 	<supportedVersions>
 		<li>1.6</li>
+		<li>1.7</li>
 	</supportedVersions>
 	<description>This mod adds custom fire effects and behaviors to RimWorld.</description>
 	<modDependencies>
@@ -14,12 +15,29 @@
 			<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
 		</li>
 	</modDependencies>
+	<modDependenciesByVersion>
+		<v1.7>
+			<li>
+				<packageId>brrainz.harmony</packageId>
+				<displayName>Harmony</displayName>
+				<downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+				<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
+			</li>
+			<li>
+				<packageId>OskarPotocki.VanillaFactionsExpanded.Core</packageId>
+				<displayName>Vanilla Expanded Framework</displayName>
+				<downloadUrl>https://github.com/Vanilla-Expanded/VanillaExpandedFramework</downloadUrl>
+				<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2023507013</steamWorkshopUrl>
+			</li>
+		</v1.7>
+	</modDependenciesByVersion>
 	<loadBefore>
 		<li>kentington.saveourship2</li>
 		<li>eclair155.onixeno</li>
 	</loadBefore>
 	<loadAfter>
 		<li>Ludeon.RimWorld</li>
+		<li>OskarPotocki.VanillaFactionsExpanded.Core</li>
 		<li>vanillaexpanded.gravship</li>
 	</loadAfter>
 </ModMetaData>

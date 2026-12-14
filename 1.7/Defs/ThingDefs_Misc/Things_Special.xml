@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-  <ThingDef Name="FF_FireBase" Abstract="True">
-    <thingClass>FireFlamework.FireFrame</thingClass>
+  <!-- Base for custom fires on 1.7. The fire itself comes from Vanilla Expanded Framework. -->
+  <VEF.Things.CustomFireDef Name="FF_FireBase" Abstract="True">
+    <thingClass>VEF.Things.CustomFire</thingClass>
     <category>Attachment</category>
     <tickerType>Normal</tickerType>
     <forceDebugSpawnable>true</forceDebugSpawnable>
     <graphicData>
       <texPath>Things/Special/Fire</texPath>
-      <graphicClass>Graphic_Flicker</graphicClass>
+      <graphicClass>VEF.Things.Graphic_CustomFireFlicker</graphicClass>
       <shaderType>TransparentPostLight</shaderType>
-    </graphicData> 
+    </graphicData>
     <altitudeLayer>PawnState</altitudeLayer>
     <useHitPoints>false</useHitPoints>
     <comps>
@@ -19,6 +20,6 @@
         <glowColor>(78, 226, 229, 0)</glowColor>
       </li>
     </comps>
-  </ThingDef>
+  </VEF.Things.CustomFireDef>
 
 </Defs>

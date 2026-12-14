@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="CustomFire/FireFlamework.csproj" Id="9b352012-c7cb-4a2a-afca-8e4daf10b7a9" />
+  <Project Path="FireFlamework-1.7/FireFlamework.csproj" />
 </Solution>
