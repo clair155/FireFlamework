@@ -34,6 +34,9 @@ namespace FireFlamework
                 {
                     VanillaLikeFires.Add(def);
                     vanillaLikeFireSet.Add(def);
+                    // The vanilla Fire def has both. They let safe paths avoid the fire and pawns beat it around corners.
+                    def.pathfinderDangerous = true;
+                    def.canInteractThroughCorners = true;
                 }
                 if (ext == null)
                 {

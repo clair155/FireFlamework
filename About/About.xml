@@ -6,7 +6,11 @@
 		<li>1.6</li>
 		<li>1.7</li>
 	</supportedVersions>
-	<description>This mod adds custom fire effects and behaviors to RimWorld.</description>
+	<description>A framework for custom fires.
+
+RimWorld 1.7: the fires themselves come from Vanilla Expanded Framework (required). This mod makes the rest of the game treat them like normal fire: pawns avoid them, flee from large ones and beat out those next to them, and two fires never burn in the same place. Mod authors can also set the smoke, sparks, glow and colonist bar icon in XML.
+
+RimWorld 1.6: adds its own custom fire. Vanilla Expanded Framework is not needed.</description>
 	<modDependencies>
 		<li>
 			<packageId>brrainz.harmony</packageId>

@@ -52,6 +52,28 @@ namespace FireFlamework
             return false;
         }
 
+        /// <summary>IsBurning without the fires that do not make the pawn panic (causesPanic false).</summary>
+        public static bool IsBurningAndPanicking(Thing t)
+        {
+            if (!t.IsBurning())
+            {
+                return false;
+            }
+            if (!(t is Pawn pawn) || IsBurningVanilla(t))
+            {
+                return true;
+            }
+            List<AttachableThing> attachments = t.TryGetComp<CompAttachBase>().attachments;
+            for (int i = 0; i < attachments.Count; i++)
+            {
+                if (attachments[i] is CustomFire fire && FF_Core.IsVanillaLike(fire) && fire.CausesPanic(pawn))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         // The two methods below are FireUtility.IsBurning without our patch.
         // Vanilla code that goes on to use the vanilla Fire object has to call these instead.
 

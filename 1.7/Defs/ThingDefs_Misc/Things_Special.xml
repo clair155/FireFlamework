@@ -3,6 +3,7 @@
 
   <!-- Base for custom fires on 1.7. The fire itself comes from Vanilla Expanded Framework. -->
   <VEF.Things.CustomFireDef Name="FF_FireBase" Abstract="True">
+    <label>fire</label>
     <thingClass>VEF.Things.CustomFire</thingClass>
     <category>Attachment</category>
     <tickerType>Normal</tickerType>
@@ -16,8 +17,8 @@
     <useHitPoints>false</useHitPoints>
     <comps>
       <li Class="CompProperties_Glower">
-        <glowRadius>7</glowRadius>
-        <glowColor>(78, 226, 229, 0)</glowColor>
+        <glowRadius>4</glowRadius>
+        <glowColor>(184,136,83,0)</glowColor>
       </li>
     </comps>
   </VEF.Things.CustomFireDef>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using VEF.Things;
@@ -126,6 +127,24 @@ namespace FireFlamework.HarmonyPatches
                 fire.Destroy();
                 pawn.records.Increment(RecordDefOf.FiresExtinguished);
             }
+        }
+    }
+
+    // These nodes stop group and reaction jobs for burning pawns. A fire that causes no panic must not do that.
+    [HarmonyPatch]
+    public static class ThinkNode_CanDoJobNow_Patch
+    {
+        public static IEnumerable<MethodBase> TargetMethods()
+        {
+            yield return AccessTools.Method(typeof(ThinkNode_ConditionalCanDoLordJobNow), "Satisfied");
+            yield return AccessTools.Method(typeof(ThinkNode_ConditionalCanDoConstantThinkTreeJobNow), "Satisfied");
+        }
+
+        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            return instructions.MethodReplacer(
+                AccessTools.Method(typeof(FireUtility), nameof(FireUtility.IsBurning), new[] { typeof(Thing) }),
+                AccessTools.Method(typeof(FireUtil), nameof(FireUtil.IsBurningAndPanicking)));
         }
     }
 
