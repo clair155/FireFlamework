@@ -45,15 +45,28 @@ namespace FireFlamework.HarmonyPatches
         {
             Pawn pawn = driver.pawn;
             // Vanilla fires first.
-            if (vanillaFire != null || !pawn.RaceProps.ToolUser || pawn.Faction != Faction.OfPlayer || pawn.WorkTagIsDisabled(WorkTags.Firefighting))
+            if (vanillaFire != null || !CanBeatFires(pawn) || !FireUtil.AnyVanillaLikeFireOn(pawn.Map))
             {
                 return false;
             }
-            if ((pawn.InMentalState && !pawn.MentalState.def.allowBeatfire) || !FireUtil.AnyVanillaLikeFireOn(pawn.Map))
+            CustomFire target = AdjacentFireToBeat(pawn);
+            if (target == null)
             {
                 return false;
             }
+            target.TryBeatFire(pawn);
+            return true;
+        }
 
+        private static bool CanBeatFires(Pawn pawn)
+        {
+            return pawn.RaceProps.ToolUser && pawn.Faction == Faction.OfPlayer && !pawn.WorkTagIsDisabled(WorkTags.Firefighting)
+                && (!pawn.InMentalState || pawn.MentalState.def.allowBeatfire);
+        }
+
+        // Same choice as vanilla: the smallest fire, but one in the pawn's own cell (index 8) wins.
+        private static CustomFire AdjacentFireToBeat(Pawn pawn)
+        {
             CustomFire target = null;
             for (int i = 0; i < 9; i++)
             {
@@ -73,12 +86,7 @@ namespace FireFlamework.HarmonyPatches
                     }
                 }
             }
-            if (target == null)
-            {
-                return false;
-            }
-            target.TryBeatFire(pawn);
-            return true;
+            return target;
         }
     }
 }

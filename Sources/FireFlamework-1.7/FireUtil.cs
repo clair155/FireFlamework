@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using VEF.Things;
@@ -24,6 +25,12 @@ namespace FireFlamework
         /// <summary>First vanilla-like custom fire attached to the thing.</summary>
         public static CustomFire AttachedCustomFire(Thing t)
         {
+            return FindAttachedCustomFire(t, fire => FF_Core.IsVanillaLike(fire));
+        }
+
+        /// <summary>First custom fire attached to the thing that matches, vanilla-like or not.</summary>
+        public static CustomFire FindAttachedCustomFire(Thing t, Predicate<CustomFire> match)
+        {
             List<AttachableThing> attachments = t.TryGetComp<CompAttachBase>()?.attachments;
             if (attachments == null)
             {
@@ -31,7 +38,7 @@ namespace FireFlamework
             }
             for (int i = 0; i < attachments.Count; i++)
             {
-                if (attachments[i] is CustomFire fire && FF_Core.IsVanillaLike(fire))
+                if (attachments[i] is CustomFire fire && match(fire))
                 {
                     return fire;
                 }
@@ -63,10 +70,20 @@ namespace FireFlamework
             {
                 return true;
             }
-            List<AttachableThing> attachments = t.TryGetComp<CompAttachBase>().attachments;
-            for (int i = 0; i < attachments.Count; i++)
+            if (FindAttachedCustomFire(pawn, fire => FF_Core.IsVanillaLike(fire) && fire.CausesPanic((Pawn)fire.parent)) != null)
             {
-                if (attachments[i] is CustomFire fire && FF_Core.IsVanillaLike(fire) && fire.CausesPanic(pawn))
+                return true;
+            }
+            // Pawns larger than one cell also count as burning when a fire lies in one of their cells.
+            return pawn.def.size != IntVec2.One && StandsInPanicFire(pawn);
+        }
+
+        private static bool StandsInPanicFire(Pawn pawn)
+        {
+            foreach (IntVec3 c in pawn.OccupiedRect())
+            {
+                CustomFire fire = StaticCustomFireAt(c, pawn.Map);
+                if (fire != null && fire.CausesPanic(pawn))
                 {
                     return true;
                 }
@@ -74,7 +91,7 @@ namespace FireFlamework
             return false;
         }
 
-        // The two methods below are FireUtility.IsBurning without our patch.
+        // The methods below are FireUtility.IsBurning without our patch.
         // Vanilla code that goes on to use the vanilla Fire object has to call these instead.
 
         public static bool IsBurningVanilla(Thing t)

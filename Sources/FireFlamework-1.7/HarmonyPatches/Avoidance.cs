@@ -18,6 +18,10 @@ namespace FireFlamework.HarmonyPatches
                 return;
             }
             Map map = __instance.map;
+            if (!FireUtil.AnyVanillaLikeFireOn(map))
+            {
+                return;
+            }
             for (int i = 0; i < 9; i++)
             {
                 IntVec3 offset = GenAdj.AdjacentCellsAndInside[i];
@@ -41,17 +45,32 @@ namespace FireFlamework.HarmonyPatches
             {
                 return;
             }
-            List<CustomFireDef> defs = FF_Core.VanillaLikeFires;
-            int total = pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.Fire).Count;
-            for (int i = 0; i < defs.Count; i++)
-            {
-                total += pawn.Map.listerThings.ThingsOfDef(defs[i]).Count;
-            }
-            if (total < minFiresNearbyToFlee)
+            if (CountFiresOn(pawn.Map) < minFiresNearbyToFlee)
             {
                 return;
             }
+            Thing fire = FindFireToFlee(pawn, minFiresNearbyToFlee, distToFireToFlee);
+            if (fire != null)
+            {
+                __result = FleeUtility.FleeJob(pawn, fire, fleeDistance);
+            }
+        }
 
+        private static int CountFiresOn(Map map)
+        {
+            List<CustomFireDef> defs = FF_Core.VanillaLikeFires;
+            int total = map.listerThings.ThingsInGroup(ThingRequestGroup.Fire).Count;
+            for (int i = 0; i < defs.Count; i++)
+            {
+                total += map.listerThings.ThingsOfDef(defs[i]).Count;
+            }
+            return total;
+        }
+
+        // The search of the vanilla method, for both kinds of fire. Null if the pawn does not have to flee.
+        private static Thing FindFireToFlee(Pawn pawn, int minFiresNearbyToFlee, int distToFireToFlee)
+        {
+            List<CustomFireDef> defs = FF_Core.VanillaLikeFires;
             TraverseParms traverseParms = TraverseParms.For(pawn);
             float maxDistSq = FleeUtility.MinFiresNearbyRadius * FleeUtility.MinFiresNearbyRadius;
             float fleeDistSq = distToFireToFlee * distToFireToFlee;
@@ -89,10 +108,7 @@ namespace FireFlamework.HarmonyPatches
                 return ShouldFlee();
             }, FleeUtility.MinFiresNearbyRegionsToScan);
 
-            if (ShouldFlee())
-            {
-                __result = FleeUtility.FleeJob(pawn, closestFire, fleeDistance);
-            }
+            return ShouldFlee() ? closestFire : null;
         }
     }
 }

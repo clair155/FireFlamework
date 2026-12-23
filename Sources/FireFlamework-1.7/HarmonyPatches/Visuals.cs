@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
@@ -12,12 +14,15 @@ namespace FireFlamework.HarmonyPatches
     [HarmonyPatch]
     public static class CustomFire_Flecks_Patch
     {
+        // Methods of FleckMaker. This class has one of the same name for each, with the fire as an extra argument.
+        private static readonly string[] replacedMethods = { nameof(ThrowMicroSparks), nameof(ThrowSmoke), nameof(ThrowFireGlow) };
+
         public static bool Prepare()
         {
             return FF_Core.AnyCustomFlecks;
         }
 
-        public static IEnumerable<System.Reflection.MethodBase> TargetMethods()
+        public static IEnumerable<MethodBase> TargetMethods()
         {
             yield return AccessTools.Method(typeof(CustomFire), "TickInterval");
             yield return AccessTools.Method(typeof(CustomFire), "SpawnSmokeParticles");
@@ -27,19 +32,7 @@ namespace FireFlamework.HarmonyPatches
         {
             foreach (CodeInstruction code in instructions)
             {
-                string replacement = null;
-                if (code.Calls(AccessTools.Method(typeof(FleckMaker), nameof(FleckMaker.ThrowMicroSparks))))
-                {
-                    replacement = nameof(ThrowMicroSparks);
-                }
-                else if (code.Calls(AccessTools.Method(typeof(FleckMaker), nameof(FleckMaker.ThrowSmoke))))
-                {
-                    replacement = nameof(ThrowSmoke);
-                }
-                else if (code.Calls(AccessTools.Method(typeof(FleckMaker), nameof(FleckMaker.ThrowFireGlow))))
-                {
-                    replacement = nameof(ThrowFireGlow);
-                }
+                string replacement = replacedMethods.FirstOrDefault(name => code.Calls(AccessTools.Method(typeof(FleckMaker), name)));
                 if (replacement == null)
                 {
                     yield return code;
@@ -52,42 +45,46 @@ namespace FireFlamework.HarmonyPatches
 
         public static void ThrowSmoke(Vector3 loc, Map map, float size, CustomFire fire)
         {
-            FleckDef fleck = fire.def.GetModExtension<FireDefExtension>()?.SmokeFleckDef;
+            FleckDef fleck = SettingsOf(fire)?.SmokeFleckDef;
             if (fleck == null)
             {
                 FleckMaker.ThrowSmoke(loc, map, size);
+                return;
             }
-            else if (loc.ShouldSpawnMotesAt(map))
+            if (!loc.ShouldSpawnMotesAt(map))
             {
-                FleckCreationData data = FleckMaker.GetDataStatic(loc, map, fleck, Rand.Range(1.5f, 2.5f) * size);
-                data.rotationRate = Rand.Range(-30f, 30f);
-                data.velocityAngle = Rand.Range(30, 40);
-                data.velocitySpeed = Rand.Range(0.5f, 0.7f);
-                map.flecks.CreateFleck(data);
+                return;
             }
+            FleckCreationData data = FleckMaker.GetDataStatic(loc, map, fleck, Rand.Range(1.5f, 2.5f) * size);
+            data.rotationRate = Rand.Range(-30f, 30f);
+            data.velocityAngle = Rand.Range(30, 40);
+            data.velocitySpeed = Rand.Range(0.5f, 0.7f);
+            map.flecks.CreateFleck(data);
         }
 
         public static void ThrowMicroSparks(Vector3 loc, Map map, CustomFire fire)
         {
-            FleckDef fleck = fire.def.GetModExtension<FireDefExtension>()?.MicroSparksFleckDef;
+            FleckDef fleck = SettingsOf(fire)?.MicroSparksFleckDef;
             if (fleck == null)
             {
                 FleckMaker.ThrowMicroSparks(loc, map);
+                return;
             }
-            else if (loc.ShouldSpawnMotesAt(map))
+            if (!loc.ShouldSpawnMotesAt(map))
             {
-                loc += new Vector3(Rand.Value - 0.5f, 0f, Rand.Value - 0.5f);
-                FleckCreationData data = FleckMaker.GetDataStatic(loc, map, fleck, Rand.Range(0.8f, 1.2f));
-                data.rotationRate = Rand.Range(-12f, 12f);
-                data.velocityAngle = Rand.Range(35, 45);
-                data.velocitySpeed = 1.2f;
-                map.flecks.CreateFleck(data);
+                return;
             }
+            loc += new Vector3(Rand.Value - 0.5f, 0f, Rand.Value - 0.5f);
+            FleckCreationData data = FleckMaker.GetDataStatic(loc, map, fleck, Rand.Range(0.8f, 1.2f));
+            data.rotationRate = Rand.Range(-12f, 12f);
+            data.velocityAngle = Rand.Range(35, 45);
+            data.velocitySpeed = 1.2f;
+            map.flecks.CreateFleck(data);
         }
 
         public static void ThrowFireGlow(Vector3 loc, Map map, float size, CustomFire fire)
         {
-            FleckDef fleck = fire.def.GetModExtension<FireDefExtension>()?.FireGlowFleckDef;
+            FleckDef fleck = SettingsOf(fire)?.FireGlowFleckDef;
             if (fleck == null)
             {
                 FleckMaker.ThrowFireGlow(loc, map, size);
@@ -98,15 +95,18 @@ namespace FireFlamework.HarmonyPatches
                 return;
             }
             loc += size * new Vector3(Rand.Value - 0.5f, 0f, Rand.Value - 0.5f);
-            if (loc.InBounds(map))
+            if (!loc.InBounds(map))
             {
-                FleckCreationData data = FleckMaker.GetDataStatic(loc, map, fleck, Rand.Range(4f, 6f) * size);
-                data.rotationRate = Rand.Range(-3f, 3f);
-                data.velocityAngle = Rand.Range(0, 360);
-                data.velocitySpeed = 0.12f;
-                map.flecks.CreateFleck(data);
+                return;
             }
+            FleckCreationData data = FleckMaker.GetDataStatic(loc, map, fleck, Rand.Range(4f, 6f) * size);
+            data.rotationRate = Rand.Range(-3f, 3f);
+            data.velocityAngle = Rand.Range(0, 360);
+            data.velocitySpeed = 0.12f;
+            map.flecks.CreateFleck(data);
         }
+
+        private static FireDefExtension SettingsOf(CustomFire fire) => fire.def.GetModExtension<FireDefExtension>();
     }
 
     // Custom icon for fires with FireIconPath. Other custom fires use the vanilla burning icon.
@@ -120,14 +120,13 @@ namespace FireFlamework.HarmonyPatches
 
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            return instructions.MethodReplacer(
-                AccessTools.Method(typeof(FireUtility), nameof(FireUtility.IsBurning), new[] { typeof(Thing) }),
-                AccessTools.Method(typeof(ColonistBarColonistDrawer_DrawIcons_Patch), nameof(ShowVanillaIcon)));
+            return VanillaBurningCheck.Replace(instructions, typeof(ColonistBarColonistDrawer_DrawIcons_Patch), nameof(ShowVanillaIcon));
         }
 
         public static bool ShowVanillaIcon(Thing colonist)
         {
-            CustomFire fire = colonist.Spawned ? FireWithIcon(colonist) : null;
+            // Not AttachedCustomFire: the icon also works for fires with TreatAsVanillaFire off.
+            CustomFire fire = colonist.Spawned ? FireUtil.FindAttachedCustomFire(colonist, f => FF_Core.FireIcons.ContainsKey(f.def)) : null;
             if (fire == null)
             {
                 return colonist.IsBurning();
@@ -136,24 +135,6 @@ namespace FireFlamework.HarmonyPatches
             ColonistBarColonistDrawer.tmpIconsToDraw.Add(new ColonistBarColonistDrawer.IconDrawCall(
                 FF_Core.FireIcons[fire.def], "ActivityIconAnyBurning".Translate(adjective).CapitalizeFirst()));
             return FireUtil.IsBurningVanilla(colonist);
-        }
-
-        // Does not use AttachedCustomFire: the icon also works for fires with TreatAsVanillaFire off.
-        private static CustomFire FireWithIcon(Thing colonist)
-        {
-            List<AttachableThing> attachments = colonist.TryGetComp<CompAttachBase>()?.attachments;
-            if (attachments == null)
-            {
-                return null;
-            }
-            for (int i = 0; i < attachments.Count; i++)
-            {
-                if (attachments[i] is CustomFire fire && FF_Core.FireIcons.ContainsKey(fire.def))
-                {
-                    return fire;
-                }
-            }
-            return null;
         }
     }
 }

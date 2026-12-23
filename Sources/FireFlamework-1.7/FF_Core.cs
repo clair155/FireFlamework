@@ -29,30 +29,34 @@ namespace FireFlamework
             }
             foreach (CustomFireDef def in defs)
             {
-                FireDefExtension ext = def.GetModExtension<FireDefExtension>();
-                if (ext == null || ext.TreatAsVanillaFire)
-                {
-                    VanillaLikeFires.Add(def);
-                    vanillaLikeFireSet.Add(def);
-                    // The vanilla Fire def has both. They let safe paths avoid the fire and pawns beat it around corners.
-                    def.pathfinderDangerous = true;
-                    def.canInteractThroughCorners = true;
-                }
-                if (ext == null)
-                {
-                    continue;
-                }
-                AnyCustomFlecks |= ext.HasCustomFlecks;
-                if (!ext.FireIconPath.NullOrEmpty())
-                {
-                    Texture2D icon = ContentFinder<Texture2D>.Get(ext.FireIconPath);
-                    if (icon != null)
-                    {
-                        FireIcons[def] = icon;
-                    }
-                }
+                RegisterFire(def, def.GetModExtension<FireDefExtension>());
             }
             PatchEach(new Harmony("com.Eclair155.FireFlamework"));
+        }
+
+        private static void RegisterFire(CustomFireDef def, FireDefExtension ext)
+        {
+            if (ext == null || ext.TreatAsVanillaFire)
+            {
+                VanillaLikeFires.Add(def);
+                vanillaLikeFireSet.Add(def);
+                // The vanilla Fire def has both. They let safe paths avoid the fire and pawns beat it around corners.
+                def.pathfinderDangerous = true;
+                def.canInteractThroughCorners = true;
+            }
+            if (ext == null)
+            {
+                return;
+            }
+            AnyCustomFlecks |= ext.HasCustomFlecks;
+            if (!ext.FireIconPath.NullOrEmpty())
+            {
+                Texture2D icon = ContentFinder<Texture2D>.Get(ext.FireIconPath);
+                if (icon != null)
+                {
+                    FireIcons[def] = icon;
+                }
+            }
         }
 
         // One failed patch must not stop the others.
@@ -77,7 +81,12 @@ namespace FireFlamework
 
         public static bool IsVanillaLike(Thing thing)
         {
-            return thing is CustomFire && vanillaLikeFireSet.Contains(thing.def);
+            return thing is CustomFire && IsVanillaLike(thing.def);
+        }
+
+        public static bool IsVanillaLike(ThingDef def)
+        {
+            return vanillaLikeFireSet.Contains(def);
         }
     }
 }

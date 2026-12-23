@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
@@ -72,7 +73,7 @@ namespace FireFlamework.HarmonyPatches
     {
         public static void Postfix(IntVec3 c, Map map, CustomFireDef customFireDef, ref float __result)
         {
-            if (__result <= 0f || !FF_Core.VanillaLikeFires.Contains(customFireDef))
+            if (__result <= 0f || !FF_Core.IsVanillaLike(customFireDef))
             {
                 return;
             }
@@ -142,19 +143,25 @@ namespace FireFlamework.HarmonyPatches
 
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            return instructions.MethodReplacer(
-                AccessTools.Method(typeof(FireUtility), nameof(FireUtility.IsBurning), new[] { typeof(Thing) }),
-                AccessTools.Method(typeof(FireUtil), nameof(FireUtil.IsBurningAndPanicking)));
+            return VanillaBurningCheck.Replace(instructions, typeof(FireUtil), nameof(FireUtil.IsBurningAndPanicking));
         }
     }
 
     public static class VanillaBurningCheck
     {
+        /// <summary>Makes the code see only vanilla fire.</summary>
         public static IEnumerable<CodeInstruction> Apply(IEnumerable<CodeInstruction> instructions)
         {
+            return Replace(instructions, typeof(FireUtil), nameof(FireUtil.IsBurningVanilla));
+        }
+
+        /// <summary>Swaps every call of IsBurning(Thing) for the given method, which must take a Thing too.</summary>
+        public static IEnumerable<CodeInstruction> Replace(IEnumerable<CodeInstruction> instructions, Type type, string method)
+        {
+            Type[] parameters = { typeof(Thing) };
             return instructions.MethodReplacer(
-                AccessTools.Method(typeof(FireUtility), nameof(FireUtility.IsBurning), new[] { typeof(Thing) }),
-                AccessTools.Method(typeof(FireUtil), nameof(FireUtil.IsBurningVanilla), new[] { typeof(Thing) }));
+                AccessTools.Method(typeof(FireUtility), nameof(FireUtility.IsBurning), parameters),
+                AccessTools.Method(type, method, parameters));
         }
     }
 }
